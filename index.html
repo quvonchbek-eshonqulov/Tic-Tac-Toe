@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinite Tic Tac Toe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles-flex.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="logo">INFINITE<span>.</span></div>
+        <p>THE ULTIMATE TIC TAC TOE EXPERIENCE</p>
+      </header>
+
+      <section class="panel">
+        <div class="top-bar">
+          <div class="game-info">
+            <span class="live-dot"></span>
+            <span>ONLINE GAME</span>
+          </div>
+
+          <button class="icon-btn" id="centerBtn" title="Center board">
+            ⌖
+          </button>
+        </div>
+        <div class="settings">
+          <div class="setting">
+            <label>GAME MODE</label>
+
+            <select id="gameMode">
+              <option value="stupid">Player vs Stupid</option>
+              <option value="pvp">Player vs Player</option>
+              <option value="ai">Player vs Computer</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <label>AI DIFFICULTY</label>
+
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="scoreboard">
+          <div class="score-card x-card active" id="xCard">
+            <span class="symbol x-symbol">X</span>
+            <span class="player-name">PLAYER X</span>
+            <strong id="scoreX">0</strong>
+          </div>
+
+          <div class="score-card draw-card">
+            <span class="symbol">=</span>
+            <span class="player-name">DRAWS</span>
+            <strong id="scoreDraw">0</strong>
+          </div>
+
+          <div class="score-card o-card" id="oCard">
+            <span class="symbol o-symbol">O</span>
+            <span class="player-name" id="oName">PLAYER O</span>
+            <strong id="scoreO">0</strong>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <span class="status-indicator"></span>
+          <span id="status">Player X's turn</span>
+        </div>
+
+        <div class="board-wrapper" id="boardWrapper">
+          <canvas id="gameCanvas"></canvas>
+
+          <div class="board-hint" id="boardHint">
+            DRAG TO MOVE · SCROLL TO ZOOM
+          </div>
+
+          <div class="zoom-controls">
+            <button id="zoomIn">+</button>
+            <button id="zoomOut">−</button>
+          </div>
+        </div>
+
+        <div class="board-tools">
+          <div>
+            <span>ZOOM</span>
+            <strong id="zoomValue">100%</strong>
+          </div>
+
+          <div>
+            <span>YOUR TARGET</span>
+            <strong>5 IN A ROW</strong>
+          </div>
+
+          <div>
+            <span>BOARD</span>
+            <strong>INFINITE</strong>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="restartBtn" class="secondary-btn">↻ Restart Round</button>
+
+          <button id="newGameBtn" class="primary-btn">New Game</button>
+        </div>
+
+        <div class="history-section">
+          <div class="history-heading">
+            <h3>RECENT MOVES</h3>
+            <span id="moveCount">0 MOVES</span>
+          </div>
+
+          <div id="history" class="history-list">
+            <p class="empty-history">No moves yet. Start playing!</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>INFINITE POSSIBILITIES. ONE WINNER.</p>
+      </footer>
+    </main>
+
+    <div class="modal" id="resultModal">
+      <div class="modal-box">
+        <div class="trophy">🏆</div>
+        <h2 id="resultTitle">X WINS!</h2>
+        <p id="resultMessage">Five in a row!</p>
+        <button id="playAgainBtn">Play Again</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
